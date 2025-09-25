@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Subredes - Aprende Paso a Paso</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">🌐 Calculadora de Subredes</h1>
+            <p class="subtitle">Aprende a dividir redes paso a paso con animaciones interactivas</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Panel de entrada -->
+            <section class="input-panel">
+                <div class="card">
+                    <h2>📊 Configuración de Red</h2>
+                    <div class="input-group">
+                        <label for="network-ip">Dirección IP de Red:</label>
+                        <input type="text" id="network-ip" placeholder="192.168.1.0" value="192.168.1.0">
+                    </div>
+                    <div class="input-group">
+                        <label for="subnet-mask">Máscara de Subred:</label>
+                        <select id="subnet-mask">
+                            <option value="24">/24 (255.255.255.0)</option>
+                            <option value="25">/25 (255.255.255.128)</option>
+                            <option value="26">/26 (255.255.255.192)</option>
+                            <option value="27">/27 (255.255.255.224)</option>
+                            <option value="28">/28 (255.255.255.240)</option>
+                            <option value="29">/29 (255.255.255.248)</option>
+                            <option value="30">/30 (255.255.255.252)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="subnets-needed">Número de Subredes Necesarias:</label>
+                        <input type="number" id="subnets-needed" min="2" max="256" value="4">
+                    </div>
+                    <button id="calculate-btn" class="btn-primary">🚀 Calcular Subredes</button>
+                </div>
+            </section>
+
+            <!-- Panel de explicación paso a paso -->
+            <section class="explanation-panel">
+                <div class="card">
+                    <h2>📚 Explicación Paso a Paso</h2>
+                    <div id="steps-container" class="steps-container">
+                        <div class="step-placeholder">
+                            <div class="placeholder-icon">🎯</div>
+                            <p>Ingresa los datos de tu red y haz clic en "Calcular Subredes" para ver la explicación paso a paso</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel de visualización -->
+            <section class="visualization-panel">
+                <div class="card">
+                    <h2>🎨 Visualización de Subredes</h2>
+                    <div id="network-visualization" class="network-viz">
+                        <div class="viz-placeholder">
+                            <div class="placeholder-icon">🌐</div>
+                            <p>La visualización aparecerá aquí después del cálculo</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel de resultados -->
+            <section class="results-panel">
+                <div class="card">
+                    <h2>📋 Tabla de Resultados</h2>
+                    <div id="results-table" class="results-table">
+                        <div class="table-placeholder">
+                            <div class="placeholder-icon">📊</div>
+                            <p>Los resultados detallados se mostrarán aquí</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Modal de ayuda -->
+        <div id="help-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>🆘 Ayuda - Conceptos Básicos</h2>
+                <div class="help-content">
+                    <h3>¿Qué es una subred?</h3>
+                    <p>Una subred es una división lógica de una red IP más grande. Permite organizar y administrar mejor los dispositivos de red.</p>
+                    
+                    <h3>¿Cómo funciona la máscara de subred?</h3>
+                    <p>La máscara de subred determina qué parte de la dirección IP identifica la red y qué parte identifica el host.</p>
+                    
+                    <h3>Notación CIDR</h3>
+                    <p>La notación /24, /25, etc., indica cuántos bits están reservados para la parte de red.</p>
+                </div>
+            </div>
+        </div>
+
+        <button id="help-btn" class="help-btn">❓</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
